@@ -2,11 +2,13 @@ class Solution {
 public:
     string toLowerCase(string s) {
         
-        int n= s.length();
-
         string v= "";
         for(char ch:s){
-            v+= tolower(ch);
+
+            if(ch>='A' && ch<='Z'){
+                ch= ch+32;
+            }
+            v+= ch;
         }
 
         return v;
