@@ -4,20 +4,24 @@ public:
         
         int n= nums.size();
 
-        set<int> s;
-
-        for(int i=0;i<n;i++){
-            s.insert(nums[i]);
+        if(n==1){
+            return 1;
         }
 
-        int idx= 0;
-        int c= 0;
-        for(int x:s){
-            nums[idx]= x;
-            c++;
-            idx++;
+        int i= 0;
+        int j= i+1;
+
+        while(j<n){
+            if(nums[i]==nums[j]){
+                j++;
+            }
+            else{
+                nums[i+1]= nums[j];
+                i++;
+                j++;
+            }
         }
 
-        return c;
+        return i+1;
     }
 };
